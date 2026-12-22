@@ -23,6 +23,7 @@ async function handleMcpRequest(req: Request): Promise<Response> {
   const server = createTwiggyMcpServer(user.id);
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined, // stateless mode for serverless Vercel
+    enableJsonResponse: true, // return JSON directly instead of an SSE stream that closes in finally
   });
 
   await server.connect(transport);

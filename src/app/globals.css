@@ -1,12 +1,96 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0d10;
-  --foreground: #f4f4f5;
+  --bg-cream: #fffaf3;
+  --bg-card: #ffffff;
+  --border-almond: #efe1cf;
+  --text-espresso: #231811;
+  --text-muted: #76604e;
+  --accent-saffron: #f59e0b;
+  --accent-chili: #ea580c;
+  --accent-mint: #16a34a;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background:
+    radial-gradient(circle at 10% 6%, rgba(251, 191, 36, 0.14), transparent 36%),
+    radial-gradient(circle at 90% 10%, rgba(251, 146, 60, 0.12), transparent 34%),
+    radial-gradient(circle at 50% 96%, rgba(74, 222, 128, 0.08), transparent 40%),
+    var(--bg-cream);
+  color: var(--text-espresso);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(6px) scaleX(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-20px) scaleX(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes panToss {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-10deg) translateY(-2px); }
+  50% { transform: rotate(4deg) translateY(1px); }
+  75% { transform: rotate(-6deg) translateY(-1px); }
+}
+
+@keyframes ingredientHop {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  40% { transform: translateY(-16px) rotate(140deg); opacity: 1; }
+  70% { transform: translateY(-5px) rotate(240deg); opacity: 0.95; }
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.9; }
+  50% { transform: scaleY(1.2) scaleX(0.92); opacity: 1; }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(3deg); }
+}
+
+@keyframes fadeSlideUp {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseWarm {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+}
+
+.anim-steam-1 { animation: steamRise 1.8s ease-out infinite; }
+.anim-steam-2 { animation: steamRise 1.8s ease-out 0.55s infinite; }
+.anim-steam-3 { animation: steamRise 1.8s ease-out 1.1s infinite; }
+.anim-pan-toss { animation: panToss 1.3s ease-in-out infinite; transform-origin: right center; }
+.anim-hop-1 { animation: ingredientHop 1.3s ease-in-out infinite; }
+.anim-hop-2 { animation: ingredientHop 1.3s ease-in-out 0.22s infinite; }
+.anim-hop-3 { animation: ingredientHop 1.3s ease-in-out 0.44s infinite; }
+.anim-flame { animation: flameFlicker 0.45s ease-in-out infinite; transform-origin: bottom center; }
+.anim-float { animation: floatGentle 4.2s ease-in-out infinite; }
+.anim-float-slow { animation: floatGentle 5.8s ease-in-out 0.8s infinite; }
+.anim-msg-in { animation: fadeSlideUp 0.28s ease-out both; }
+.anim-pulse-warm { animation: pulseWarm 2.2s ease-in-out infinite; }
+
+/* Receipt zigzag bottom edge on light card */
+.receipt-edge {
+  background-image:
+    linear-gradient(135deg, transparent 75%, #efe1cf 75%),
+    linear-gradient(225deg, transparent 75%, #efe1cf 75%);
+  background-position: 0 0;
+  background-size: 14px 14px;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e2cfb6; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #cfb38e; }
