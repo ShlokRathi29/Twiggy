@@ -1,0 +1,22 @@
+# Twiggy Genie
+
+> Safety-enforced food ordering web app and MCP server serving 120 restaurants and 3,000 dishes across Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, and Pune.
+
+## Key Features
+- Strict allergen and dietary enforcement (veg, jain, eggetarian, nonveg) checked in code at add-to-cart, preview, and order placement.
+- Transparent pricing (item subtotal + ₹25 delivery fee + 5% tax) and Haversine-based ETA calculation.
+- Short-lived single-use order confirmation IDs tied to the exact cart hash.
+- High-value (> ₹2,000) and over-budget confirmation gates.
+- One-click reorder from saved Order History with full safety re-verification.
+
+## Public Pages
+- `/` — Customer Ordering Portal (conversational ordering & Order Ticket)
+- `/orders` — Saved Order History, live status tracking & one-click reorder (auth required)
+- `/profile` — Dietary preferences, allergen shield & optional MCP token management (auth required)
+- `/login` — Sign in
+- `/signup` — Create a food profile
+
+## Developer / Integration
+- `POST /mcp` — Stateless Streamable HTTP MCP server (Bearer token auth) exposing 8 tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+- `POST /api/eval/token` — Provision isolated evaluation user tokens.
+- `GET /api/health` — Service health endpoint.

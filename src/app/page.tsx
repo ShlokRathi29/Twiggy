@@ -156,7 +156,11 @@ export default function HomePage() {
     <div className="min-h-screen text-[#231811]">
       <Navbar />
 
-      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-5 lg:grid-cols-[1fr_340px]">
+      <main className="mx-auto max-w-6xl px-4 pt-5 pb-2">
+        <h1 className="mb-3 text-xl font-bold tracking-tight text-[#231811] sm:text-2xl">
+          Order Safe, Delicious Food
+        </h1>
+        <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         {/* Chat Counter */}
         <section className="flex h-[calc(100vh-110px)] flex-col overflow-hidden rounded-2xl border border-[#efe1cf] bg-white shadow-xl shadow-amber-900/5">
           {/* Dietary Shield Bar */}
@@ -400,6 +404,7 @@ export default function HomePage() {
             </div>
           )}
         </aside>
+        </div>
       </main>
     </div>
   );
